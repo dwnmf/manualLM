@@ -1,21 +1,8 @@
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+import packageJson from "../package.json" with { type: "json" };
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
+export const VERSION = packageJson.version ?? "0.1.0";
 
-function loadVersion(): string {
-  try {
-    const pkg = JSON.parse(readFileSync(join(__dirname, "..", "package.json"), "utf-8"));
-    return pkg.version ?? "0.1.0";
-  } catch {
-    return "0.1.0";
-  }
-}
-
-export const VERSION = loadVersion();
-
-const NPM_PACKAGE = "helios";
+const NPM_PACKAGE = packageJson.name ?? "manual-lm";
 const CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000; // 6 hours
 
 let cachedLatest: string | null = null;

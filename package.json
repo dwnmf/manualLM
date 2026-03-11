@@ -8,9 +8,10 @@
     "helios": "dist/bootstrap.js"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc",
     "dev": "tsx src/bootstrap.ts",
     "start": "node dist/bootstrap.js",
+    "build:exe:win": "npm run build && node scripts/build-win-exe.mjs",
     "prepublishOnly": "npm run build"
   },
   "files": [
